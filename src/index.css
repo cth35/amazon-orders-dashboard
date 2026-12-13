@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --c-ink-950: 15 18 23;
+  --c-ink-900: 22 27 35;
+  --c-ink-800: 30 37 48;
+  --c-ink-700: 42 50 63;
+  --c-paper: 230 232 235;
+  --c-paper-dim: 139 147 161;
+  --c-accent: 95 184 164;
+  --c-rust: 200 106 69;
+  --c-tooltip: 43 51 65;
+  --c-border-strong: 70 81 106;
+}
+
+:root.light {
+  color-scheme: light;
+  --c-ink-950: 245 246 248;
+  --c-ink-900: 255 255 255;
+  --c-ink-800: 236 239 243;
+  --c-ink-700: 217 222 231;
+  --c-paper: 21 26 34;
+  --c-paper-dim: 91 101 120;
+  --c-accent: 27 125 106;
+  --c-rust: 180 74 40;
+  --c-tooltip: 255 255 255;
+  --c-border-strong: 200 207 218;
+}
+
+@layer base {
+  html {
+    background: rgb(var(--c-ink-950));
+  }
+  body {
+    @apply font-sans text-paper text-sm antialiased;
+    background: rgb(var(--c-ink-950));
+    min-height: 100vh;
+  }
+  h1, h2, h3 {
+    @apply font-semibold tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-ink-950;
+  }
+  ::selection {
+    background: rgb(var(--c-accent) / 0.3);
+  }
+}
+
+@layer components {
+  .field {
+    @apply rounded border border-ink-700 bg-ink-900 px-2.5 py-1.5 text-xs text-paper;
+    @apply focus:border-accent/60 focus:outline-none;
+  }
+  .th {
+    @apply px-2.5 py-1.5 text-left text-[10px] font-medium uppercase tracking-wide text-paper-dim;
+  }
+  .td {
+    @apply px-2.5 py-2 text-xs text-paper;
+  }
+  .num {
+    @apply tabular-nums font-semibold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
